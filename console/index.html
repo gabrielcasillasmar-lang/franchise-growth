@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franchise Growth - Simulador de Crecimiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- GRID BACKGROUND -->
+    <canvas id="gridCanvas"></canvas>
+
+    <!-- ==================== SCREEN 1: SPLASH ==================== -->
+    <section id="splash" class="screen active">
+      <div class="splash-content">
+        <div class="logo-container">
+          <div class="logo-glow"></div>
+          <h1 class="brand-title">FRANCHISE<span class="accent">GROWTH</span></h1>
+        </div>
+        <p class="splash-subtitle">Simulador de Crecimiento Predecible</p>
+        <div class="client-name-wrapper">
+          <input type="text" id="clientName" class="client-input" placeholder="Nombre del cliente" autocomplete="off">
+        </div>
+        <button id="btnStart" class="btn-primary pulse-glow">
+          <span>Iniciar Simulacion</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: INPUTS ==================== -->
+    <section id="inputs" class="screen">
+      <div class="screen-header">
+        <h2 class="screen-title">Parametros de Simulacion</h2>
+        <p class="screen-client-name"></p>
+      </div>
+      <div class="inputs-grid">
+        <!-- Input 1: Canon de Entrada -->
+        <div class="input-card" data-step="1">
+          <div class="input-card-inner">
+            <div class="input-label">Canon de Entrada Franquiciado</div>
+            <div class="input-value-display">
+              <span class="currency">EUR</span>
+              <span id="canonDisplay" class="value-number">15.000</span>
+            </div>
+            <input type="range" id="canonSlider" class="styled-slider" min="0" max="100000" step="500" value="15000">
+            <div class="slider-range"><span>0</span><span>100.000</span></div>
+          </div>
+        </div>
+
+        <!-- Input 2: Budget Publicidad -->
+        <div class="input-card" data-step="2">
+          <div class="input-card-inner">
+            <div class="input-label">Budget Publicidad Mensual</div>
+            <div class="input-value-display">
+              <span class="currency">EUR</span>
+              <span id="budgetDisplay" class="value-number">2.015</span>
+            </div>
+            <input type="range" id="budgetSlider" class="styled-slider" min="500" max="20000" step="50" value="2015">
+            <div class="slider-range"><span>500</span><span>20.000</span></div>
+          </div>
+        </div>
+
+        <!-- Input 3: Fee Fijo -->
+        <div class="input-card" data-step="3">
+          <div class="input-card-inner">
+            <div class="input-label">Fee Fijo Franchise Growth (total periodo)</div>
+            <div class="input-value-display">
+              <span class="currency">EUR</span>
+              <span id="feeFixDisplay" class="value-number">6.000</span>
+            </div>
+            <input type="range" id="feeFixSlider" class="styled-slider" min="1000" max="30000" step="500" value="6000">
+            <div class="slider-range"><span>1.000</span><span>30.000</span></div>
+          </div>
+        </div>
+
+        <!-- Input 4: Fee Variable -->
+        <div class="input-card" data-step="4">
+          <div class="input-card-inner">
+            <div class="input-label">Fee Variable Franchise Growth</div>
+            <div class="input-value-display">
+              <span class="currency">%</span>
+              <span id="feeVarDisplay" class="value-number">20</span>
+            </div>
+            <input type="range" id="feeVarSlider" class="styled-slider" min="0" max="100" step="1" value="20">
+            <div class="slider-range"><span>0%</span><span>100%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Period Selector -->
+      <div class="period-selector">
+        <span class="period-label">Periodo de Proyeccion</span>
+        <span id="periodDisplay" class="period-value">3 meses</span>
+        <input type="range" id="periodSlider" class="styled-slider period-slider" min="3" max="12" step="1" value="3">
+      </div>
+
+      <button id="btnCalculate" class="btn-primary pulse-glow">
+        <span>Calcular Proyeccion</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 3: FUNNEL ==================== -->
+    <section id="funnel" class="screen">
+      <div class="screen-header">
+        <h2 class="screen-title">Embudo de Conversion</h2>
+        <p class="screen-client-name"></p>
+        <p class="screen-period"></p>
+      </div>
+      <div class="funnel-layout">
+        <div class="funnel-visual">
+          <div class="funnel-stage" data-stage="inversion">
+            <div class="stage-bar"><div class="stage-fill"></div></div>
+            <div class="stage-info">
+              <span class="stage-label">Inversion Meta</span>
+              <span class="stage-value" id="funnelInversion">0</span>
+            </div>
+          </div>
+          <div class="funnel-stage" data-stage="leads">
+            <div class="stage-bar"><div class="stage-fill"></div></div>
+            <div class="stage-info">
+              <span class="stage-label">Leads Generados</span>
+              <span class="stage-value" id="funnelLeads">0</span>
+            </div>
+          </div>
+          <div class="funnel-stage" data-stage="bookings">
+            <div class="stage-bar"><div class="stage-fill"></div></div>
+            <div class="stage-info">
+              <span class="stage-label">Bookings</span>
+              <span class="stage-value" id="funnelBookings">0</span>
+            </div>
+          </div>
+          <div class="funnel-stage" data-stage="qualified">
+            <div class="stage-bar"><div class="stage-fill"></div></div>
+            <div class="stage-info">
+              <span class="stage-label">Bookings Cualificados</span>
+              <span class="stage-value" id="funnelQualified">0</span>
+            </div>
+          </div>
+          <div class="funnel-stage" data-stage="ventas">
+            <div class="stage-bar"><div class="stage-fill"></div></div>
+            <div class="stage-info">
+              <span class="stage-label">Franquiciados Cerrados</span>
+              <span class="stage-value accent-text" id="funnelVentas">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="funnel-metrics">
+          <div class="metric-card">
+            <div class="metric-label">CPL</div>
+            <div class="metric-value" id="metricCPL">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Coste por Booking</div>
+            <div class="metric-value" id="metricCPB">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">CAC</div>
+            <div class="metric-value" id="metricCAC">0</div>
+          </div>
+          <div class="metric-card highlight">
+            <div class="metric-label">ROAS</div>
+            <div class="metric-value" id="metricROAS">0x</div>
+          </div>
+        </div>
+      </div>
+      <button id="btnResults" class="btn-primary pulse-glow">
+        <span>Ver Resultado</span>
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- ==================== SCREEN 4: P&L RESULTS ==================== -->
+    <section id="results" class="screen">
+      <div class="screen-header">
+        <h2 class="screen-title">Resultado de la Proyeccion</h2>
+        <p class="screen-client-name"></p>
+        <p class="screen-period"></p>
+      </div>
+      <div class="results-grid">
+        <!-- Ingresos -->
+        <div class="result-card ingresos">
+          <div class="result-card-header">
+            <div class="result-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <span class="result-card-title">Ingresos</span>
+          </div>
+          <div class="result-sub-row">
+            <span>Nuevos Franquiciados</span>
+            <span class="result-sub-value" id="resNuevos">0</span>
+          </div>
+          <div class="result-sub-row">
+            <span>Ingresos Totales</span>
+            <span class="result-sub-value" id="resIngresos">0</span>
+          </div>
+          <div class="result-total">
+            <span>Total Ingresos</span>
+            <span class="result-total-value" id="resTotalIngresos">0</span>
+          </div>
+        </div>
+
+        <!-- Costes -->
+        <div class="result-card costes">
+          <div class="result-card-header">
+            <div class="result-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H3M21 4l-4-3M21 4l-4 3M3 20h18M3 20l4-3M3 20l4 3"/></svg>
+            </div>
+            <span class="result-card-title">Costes</span>
+          </div>
+          <div class="result-sub-row">
+            <span>Publicidad Meta</span>
+            <span class="result-sub-value" id="resPublicidad">0</span>
+          </div>
+          <div class="result-sub-row">
+            <span>Fee Fijo Franchise Growth</span>
+            <span class="result-sub-value" id="resFeeFijo">0</span>
+          </div>
+          <div class="result-total">
+            <span>Total Costes</span>
+            <span class="result-total-value" id="resTotalCostes">0</span>
+          </div>
+        </div>
+
+        <!-- Fee Exito -->
+        <div class="result-card fee-exito">
+          <div class="result-card-header">
+            <div class="result-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            </div>
+            <span class="result-card-title">Fee de Exito</span>
+          </div>
+          <div class="result-sub-row">
+            <span>Canon x Fee Variable x Franquiciados</span>
+            <span class="result-sub-value" id="resFeeExito">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTADO BRUTO -->
+      <div class="resultado-bruto-container">
+        <div class="resultado-bruto-card">
+          <div class="resultado-label">Resultado Bruto</div>
+          <div class="resultado-value" id="resResultadoBruto">0</div>
+          <div class="resultado-roas">
+            <span>ROAS</span>
+            <div class="roas-bar-container">
+              <div class="roas-bar" id="roasBar"></div>
+            </div>
+            <span class="roas-value" id="resROAS">0x</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btnRestart" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+          <span>Nueva Simulacion</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

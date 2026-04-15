@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franchise Growth — Sistema Predecible de Captación de Franquiciados</title>
+  <meta name="description" content="Descubre el sistema digital que +40 marcas franquiciadoras usan para cerrar entre 3 y 12 nuevos franquiciados cada trimestre.">
+  <meta property="og:title" content="Franchise Growth — Captación Predecible de Franquiciados">
+  <meta property="og:description" content="El sistema digital probado que capta franquiciados sin depender de ferias ni portales.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=3">
+  <link rel="stylesheet" href="css/components.css?v=3">
+  <link rel="stylesheet" href="css/index.css?v=3">
+</head>
+<body>
+
+  <!-- Background layers -->
+  <canvas id="gridCanvas"></canvas>
+  <div class="grain-overlay"></div>
+  <div class="orb orb-1" data-parallax="-0.05"></div>
+  <div class="orb orb-2" data-parallax="0.03"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand-logo">FRANCHISE <span class="accent">GROWTH</span></a>
+    </div>
+  </header>
+
+  <!-- ========== HERO + VIDEO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge" data-animate data-delay="0">
+          <span class="badge-dot"></span>
+          TRABAJAMOS CON EXCLUSIVIDAD POR VERTICAL DE FRANQUICIA
+        </div>
+
+        <h1 class="hero-title" data-animate data-delay="150">
+          El Sistema Predecible Que Capta Franquiciados
+          <span class="gradient-text">Sin Depender de Ferias ni Portales</span>
+        </h1>
+
+        <p class="hero-subtitle" data-animate data-delay="300">
+          Descubre cómo cerrar 3+ franquiciados nuevos al mes de manera predecible
+        </p>
+      </div>
+
+      <!-- Video Container -->
+      <div class="video-wrapper" data-animate data-delay="500">
+        <div class="video-glow"></div>
+        <div class="video-container" id="videoContainer">
+          <div class="video-border-gradient"></div>
+
+          <!-- Locked state -->
+          <div class="video-locked" id="videoLocked" style="background: linear-gradient(rgba(5,5,8,0.55),rgba(5,5,8,0.55)), url('https://img.youtube.com/vi/LlWZwF_LhcA/maxresdefault.jpg') center/cover no-repeat">
+            <div class="play-btn-wrapper">
+              <div class="play-ring play-ring-1"></div>
+              <div class="play-ring play-ring-2"></div>
+              <div class="play-ring play-ring-3"></div>
+              <button class="play-btn" id="playBtn" aria-label="Ver video">
+                <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                  <path d="M22 12.268a2 2 0 0 1 0 3.464L4 24.856A2 2 0 0 1 1 23.124V4.876A2 2 0 0 1 4 3.144L22 12.268Z" fill="white"/>
+                </svg>
+              </button>
+            </div>
+            <p class="play-label">Ver la Clase Gratuita</p>
+            <div class="video-frost-overlay">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Completa el cuestionario para desbloquear</span>
+            </div>
+          </div>
+
+          <!-- Unlocked state: YouTube embed -->
+          <div class="video-unlocked" id="videoUnlocked">
+            <iframe
+              id="ytPlayer"
+              width="100%"
+              height="100%"
+              src=""
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              style="position: absolute; inset: 0; width: 100%; height: 100%;"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA debajo del video -->
+      <div class="hero-cta" data-animate data-delay="700">
+        <a href="resultado.html" class="btn-primary btn-large pulse-glow">
+          Agendar Llamada
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEMA vs SOLUCIÓN ========== -->
+  <section class="comparison-section">
+    <div class="container">
+      <h2 class="comparison-heading text-center" data-animate>
+        Lo que cambia con <span class="gradient-text">Franchise Growth</span>
+      </h2>
+      <!-- Headers -->
+      <div class="comparison-headers" data-animate>
+        <div class="comparison-header comparison-header--problem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          Tu situación actual
+        </div>
+        <div class="comparison-header comparison-header--solution">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          Con Franchise Growth
+        </div>
+      </div>
+
+      <!-- Fila 1 -->
+      <div class="comparison-row" data-animate data-delay="0">
+        <div class="comparison-cell comparison-cell--problem">
+          <span class="comparison-icon comparison-icon--problem">&times;</span>
+          <span>Mala calidad de perfil de franquiciado — no puedes elegir con quién casarte</span>
+        </div>
+        <div class="comparison-cell comparison-cell--solution">
+          <span class="comparison-icon comparison-icon--solution">&#10003;</span>
+          <span>Pipeline de candidatos cualificados que tú filtras por perfil ideal</span>
+        </div>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="comparison-row" data-animate data-delay="150">
+        <div class="comparison-cell comparison-cell--problem">
+          <span class="comparison-icon comparison-icon--problem">&times;</span>
+          <span>No sabes cuánto te cuesta captar un nuevo franquiciado</span>
+        </div>
+        <div class="comparison-cell comparison-cell--solution">
+          <span class="comparison-icon comparison-icon--solution">&#10003;</span>
+          <span>CAC controlado y medible en cada fase del embudo</span>
+        </div>
+      </div>
+
+      <!-- Fila 3 -->
+      <div class="comparison-row" data-animate data-delay="150">
+        <div class="comparison-cell comparison-cell--problem">
+          <span class="comparison-icon comparison-icon--problem">&times;</span>
+          <span>No puedes centrar tus esfuerzos comerciales en las zonas ni perfiles que quieres</span>
+        </div>
+        <div class="comparison-cell comparison-cell--solution">
+          <span class="comparison-icon comparison-icon--solution">&#10003;</span>
+          <span>Tú decides dónde centrar esfuerzos: por zona y tipo de perfil</span>
+        </div>
+      </div>
+
+      <!-- Fila 4 -->
+      <div class="comparison-row" data-animate data-delay="150">
+        <div class="comparison-cell comparison-cell--problem">
+          <span class="comparison-icon comparison-icon--problem">&times;</span>
+          <span>Tu equipo dedica demasiado esfuerzo a prospectos poco cualificados y el tiempo de cierre es muy alto</span>
+        </div>
+        <div class="comparison-cell comparison-cell--solution">
+          <span class="comparison-icon comparison-icon--solution">&#10003;</span>
+          <span>Mejora la eficiencia comercial y reduce el tiempo de cierre desde el primer contacto</span>
+        </div>
+      </div>
+
+      <!-- Fila 5 -->
+      <div class="comparison-row" data-animate data-delay="150">
+        <div class="comparison-cell comparison-cell--problem">
+          <span class="comparison-icon comparison-icon--problem">&times;</span>
+          <span>No puedes acompasar tu plan de negocio con tu plan de expansión</span>
+        </div>
+        <div class="comparison-cell comparison-cell--solution">
+          <span class="comparison-icon comparison-icon--solution">&#10003;</span>
+          <span>Crecimiento predecible alineado con tu plan de negocio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOCIAL PROOF (Carrusel) ========== -->
+  <section class="social-proof">
+    <div class="container">
+      <div class="proof-track" data-animate>
+        <div class="proof-slide">
+          <span class="proof-number" data-count="20" data-suffix="x">0</span>
+          <span class="proof-label">ROI medio</span>
+        </div>
+        <span class="proof-dot"></span>
+        <div class="proof-slide">
+          <span class="proof-number" data-count="45" data-suffix="/mes">0</span>
+          <span class="proof-label">Reuniones potenciales por cliente</span>
+        </div>
+        <span class="proof-dot"></span>
+        <div class="proof-slide">
+          <span class="proof-number" data-count="900" data-suffix="&euro;">0</span>
+          <span class="proof-label">CAC medio</span>
+        </div>
+        <span class="proof-dot"></span>
+        <!-- Duplicados para loop infinito -->
+        <div class="proof-slide">
+          <span class="proof-number" data-count="20" data-suffix="x">0</span>
+          <span class="proof-label">ROI medio</span>
+        </div>
+        <span class="proof-dot"></span>
+        <div class="proof-slide">
+          <span class="proof-number" data-count="45" data-suffix="/mes">0</span>
+          <span class="proof-label">Reuniones potenciales por cliente</span>
+        </div>
+        <span class="proof-dot"></span>
+        <div class="proof-slide">
+          <span class="proof-number" data-count="900" data-suffix="&euro;">0</span>
+          <span class="proof-label">CAC medio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION (Exclusividad) ========== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card" data-animate data-tilt>
+        <div class="cta-glow"></div>
+        <p class="section-label" style="margin-bottom: 16px;">EXCLUSIVIDAD POR VERTICAL</p>
+        <h2 class="cta-title">Solo trabajamos con <span class="gradient-text">1 marca por sector</span></h2>
+        <p class="cta-subtitle">
+          Para garantizar resultados, no competimos contigo.
+          Si tu vertical ya está ocupada, no podrás acceder al sistema.
+        </p>
+
+        <div class="exclusivity-badge" data-animate data-delay="200">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Consulta si tu vertical está disponible
+        </div>
+
+        <a href="resultado.html" class="btn-primary btn-large pulse-glow cta-btn">
+          Descubre Lo Que Podemos Conseguir Para Tu Marca
+          <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </a>
+
+        <p class="cta-note">Sin compromiso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Franchise Growth. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ========== QUIZ MODAL ========== -->
+  <div class="modal-overlay" id="quizModal">
+    <div class="modal-card">
+      <div class="modal-inner">
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+
+        <!-- Progress dots -->
+        <div class="quiz-progress">
+          <div class="quiz-dot active" data-step="1"></div>
+          <div class="quiz-dot" data-step="2"></div>
+          <div class="quiz-dot" data-step="3"></div>
+        </div>
+
+        <div class="quiz-container">
+          <!-- Step 1: Información general -->
+          <div class="quiz-step active" data-quiz-step="1">
+            <h3 class="quiz-title">Información general</h3>
+            <p class="quiz-subtitle">Cuéntanos sobre ti y tu marca</p>
+            <form id="step1Form" novalidate>
+              <div class="form-group">
+                <div class="form-input-wrapper">
+                  <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" name="nombre" class="form-input" placeholder="Nombre y apellidos" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-input-wrapper">
+                  <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  <input type="text" name="empresa" class="form-input" placeholder="Empresa" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-input-wrapper">
+                  <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  <input type="number" name="locales" class="form-input" placeholder="Número de locales" required min="0">
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-input-wrapper">
+                  <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <input type="email" name="email" class="form-input" placeholder="Email corporativo" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="form-input-wrapper">
+                  <svg class="form-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <input type="tel" name="telefono" class="form-input" placeholder="Teléfono de contacto" required>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary btn-full btn-large form-submit">
+                Siguiente
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Identificación -->
+          <div class="quiz-step" data-quiz-step="2">
+            <h3 class="quiz-title">¿Con cuál de los siguientes te sientes más identificado?</h3>
+            <p class="quiz-subtitle">Selecciona la opción que mejor describe tu situación</p>
+            <div class="quiz-options">
+              <div class="quiz-option" data-value="eficiente">
+                <span class="quiz-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+                <span>Tengo que hacer más eficiente mi proceso de captación de franquiciados</span>
+              </div>
+              <div class="quiz-option" data-value="maximo">
+                <span class="quiz-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="4"/><polyline points="6 10 12 4 18 10"/></svg>
+                </span>
+                <span>Quiero crecer al máximo mi número de franquicias</span>
+              </div>
+              <div class="quiz-option" data-value="determinado">
+                <span class="quiz-option-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                </span>
+                <span>Quiero crecer un determinado número de franquicias</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Número objetivo -->
+          <div class="quiz-step" data-quiz-step="3">
+            <h3 class="quiz-title">¿Qué número de franquicias nuevas (firmadas) podrías alcanzar si no tuvieses problemas para captar franquiciados?</h3>
+            <p class="quiz-subtitle">Indica tu objetivo ideal</p>
+            <form id="step3Form" novalidate>
+              <div class="form-group">
+                <div class="form-input-wrapper form-input-wrapper--large">
+                  <input type="number" name="objetivo_franquicias" class="form-input form-input--large" placeholder="Ej: 10" required min="1">
+                </div>
+                <p class="form-hint">Nuevas franquicias al año</p>
+              </div>
+              <button type="submit" class="btn-primary btn-full btn-large form-submit pulse-glow">
+                Ver Video Ahora
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=3" defer></script>
+  <script src="js/index.js?v=3" defer></script>
+</body>
+</html>
