@@ -377,6 +377,24 @@
   margin-top: 12px;
 }
 
+/* Form validation errors */
+.form-input-wrapper.has-error {
+  border-color: #EF4444;
+}
+
+.form-input-wrapper.has-error .form-icon {
+  color: #EF4444;
+}
+
+.form-error {
+  display: block;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: #EF4444;
+  margin-top: 6px;
+  padding-left: 30px;
+}
+
 /* Large number input (quiz step 3) */
 .form-input-wrapper--large {
   justify-content: center;
