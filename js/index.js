@@ -195,16 +195,24 @@ function goToStep(step) {
 function saveLead(data) {
   localStorage.setItem('fg_vsl_lead', JSON.stringify(data));
 
-  // Enviar a Google Sheets via Google Apps Script
-  if (WEBHOOK_URL) {
-    // Crear URL con parámetros (método GET — el más fiable con Apps Script)
+  if (!WEBHOOK_URL) return;
+
+  // Método 1: GET via Image (sin restricciones CORS)
+  try {
     const params = new URLSearchParams();
     Object.keys(data).forEach(key => params.append(key, data[key]));
-
-    // Usar una imagen para hacer la petición (no tiene restricciones CORS)
     const img = new Image();
     img.src = WEBHOOK_URL + '?' + params.toString();
-  }
+  } catch (_) {}
+
+  // Método 2: POST via fetch (backup)
+  try {
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(data)
+    }).catch(() => {});
+  } catch (_) {}
 }
 
 // ==================== UNLOCK VIDEO ====================
