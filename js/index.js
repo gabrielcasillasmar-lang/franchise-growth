@@ -3,7 +3,7 @@
    ============================================ */
 
 // ⚠️ Webhook Google Apps Script
-const WEBHOOK_URL = 'https://script.google.com/a/macros/talent-class.com/s/AKfycbzhqgCkMykyOty9CdAyBmLNy5qjrBt3uzLX-bOhLNN1WD_H0-N2d7wcuDUMsce2AqK5/exec';
+const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyl16rZiFMQCQlUSn6WCz3La0LcXG2V_FY6aNKXNEpz9qkGw4R0-_QUeVWdTpsEIgUg/exec';
 
 document.addEventListener('DOMContentLoaded', () => {
   initGrid();
