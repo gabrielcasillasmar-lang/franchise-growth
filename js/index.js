@@ -223,8 +223,12 @@ function unlockVideo() {
   // Cargar YouTube embed solo al desbloquear
   const ytPlayer = document.getElementById('ytPlayer');
   if (ytPlayer && !ytPlayer.src) {
-    ytPlayer.src = 'https://www.youtube.com/embed/LlWZwF_LhcA?autoplay=1&rel=0';
+    ytPlayer.src = 'https://www.youtube.com/embed/LlWZwF_LhcA?autoplay=1&rel=0&modestbranding=1';
   }
+
+  // Eliminar el locked state completamente
+  const locked = document.getElementById('videoLocked');
+  if (locked) locked.style.display = 'none';
 
   // Remove aggressive popup
   if (window._aggressivePopupHandler) {
