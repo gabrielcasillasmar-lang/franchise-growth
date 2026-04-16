@@ -220,10 +220,13 @@ function unlockVideo() {
   const container = document.getElementById('videoContainer');
   if (container) container.classList.add('unlocked');
 
-  // Cargar YouTube embed solo al desbloquear
+  // Cargar YouTube embed (forzar siempre)
   const ytPlayer = document.getElementById('ytPlayer');
-  if (ytPlayer && !ytPlayer.src) {
-    ytPlayer.src = 'https://www.youtube.com/embed/LlWZwF_LhcA?autoplay=1&rel=0&modestbranding=1';
+  if (ytPlayer) {
+    const youtubeUrl = 'https://www.youtube.com/embed/LlWZwF_LhcA?autoplay=1&rel=0&modestbranding=1';
+    if (!ytPlayer.src || ytPlayer.src === '' || !ytPlayer.src.includes('youtube.com')) {
+      ytPlayer.setAttribute('src', youtubeUrl);
+    }
   }
 
   // Eliminar el locked state completamente
